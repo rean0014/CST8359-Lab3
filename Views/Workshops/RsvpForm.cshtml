@@ -1,0 +1,31 @@
+﻿@model Lab3.Models.Rsvp
+
+@{
+    ViewData["Title"] = "RSVP Form";
+}
+
+<div class="text-center">
+    <h1 class="display-4">RSVP for a Workshop!</h1>
+</div><br />
+
+<form asp-controller="Workshops" asp-action="Confirm" method="post">
+    <div>
+        <label asp-for="FullName">Full Name</label>
+        <input asp-for="FullName" />
+    </div><br />
+    <div>
+        <label asp-for="WorkshopTitle">Workshop</label>
+        <select asp-for="WorkshopTitle">
+            <option value="Routing Basics">Routing Basics</option>
+            <option value="EF Core Intro">EF Core Intro</option>
+            <option value="Razor Essentials">Razor Essentials</option>
+        </select>
+    </div><br />
+    <div>
+        <label asp-for="NeedsAccommodation">I need accommodation</label>
+        <input asp-for="NeedsAccommodation" />
+    </div><br />
+    <div>
+        <button type="submit" class="btn btn-success">Submit RSVP</button>
+    </div>
+</form>
