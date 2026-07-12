@@ -1,3 +1,5 @@
+using Microsoft.EntityFrameworkCore;
+
 namespace Lab3
 {
     public class Program
@@ -5,6 +7,12 @@ namespace Lab3
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+
+            var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+                ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+
+            builder.Services.AddDbContext<Data.ApplicationDbContext>(options =>
+                options.UseSqlite(connectionString));
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
@@ -29,6 +37,14 @@ namespace Lab3
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}");
+
+            // Calling your DbInitializer class to seed the database with initial data
+            using (var scope = app.Services.CreateScope())
+            {
+                var services = scope.ServiceProvider;
+                var context = services.GetRequiredService<Data.ApplicationDbContext>();
+                Data.DbInitializer.Initialize(context); 
+            }
 
             app.Run();
         }
